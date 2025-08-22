@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Controle de Gastos</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Cabeçalho -->
+    <header>
+      <img
+        src="./img/logo controle de dados.png"
+        alt="Logo do sistema"
+        class="logo"
+      />
+      <img src="./img/gif moeda.webp" alt="gif moeda girando" class="gif" />
+    </header>
+
+    <!-- Menu de navegação -->
+    <nav>
+      <a href="#" id="menu-gasto">ADICIONAR GASTOS</a>
+      <a href="#" id="menu-fixa">ADICIONAR CONTAS FIXAS</a>
+    </nav>
+
+    <!-- Conteúdo principal -->
+    <main>
+      <!-- Formulário de Gastos -->
+      <section id="secao-gasto" class="oculto">
+        <form id="form-gasto">
+          <label for="categoria">Categoria:</label>
+          <select id="categoria">
+            <option value="Feira">Feira</option>
+            <option value="Combustivel">Combustível</option>
+            <option value="Cartões de crédito">Cartões de Crédito</option>
+            <option value="Lazer">Lazer</option>
+            <option value="Energia">Energia</option>
+            <option value="Água">Água</option>
+            <option value="Utensílios da casa">Utensílios da Casa</option>
+            <option value="Construção">Construção</option>
+            <option value="Carro">Carro</option>
+            <option value="Material escolar">Material Escolar</option>
+            <option value="Roupa">Roupa</option>
+            <option value="Calçado">Calçado</option>
+            <option value="Outros">Outros</option>
+          </select>
+
+          <textarea
+            id="descricao-gasto"
+            placeholder="Descrição do produto (opcional)"
+            style="display: none"
+          ></textarea>
+
+          <label for="valor">Valor:</label>
+          <input type="number" id="valor" step="0.01" required />
+
+          <label for="tipo">Forma de pagamento:</label>
+          <select id="tipo">
+            <option value="à vista">À vista</option>
+            <option value="parcelado">Parcelado</option>
+          </select>
+
+          <label for="data">Data:</label>
+          <input type="date" id="data" required />
+
+          <label for="estabelecimento">Estabelecimento:</label>
+          <input type="text" id="estabelecimento" />
+
+          <button type="submit">Adicionar</button>
+        </form>
+      </section>
+
+      <!-- Formulário de Contas Fixas -->
+      <section id="secao-fixa" class="oculto">
+        <form id="form-fixa">
+          <label for="fixa-categoria">Categoria:</label>
+          <select id="fixa-categoria">
+            <option value="Aluguel">Aluguel</option>
+            <option value="Curso">Curso</option>
+            <option value="Internet">Internet</option>
+            <option value="Empréstimo">Empréstimo</option>
+            <option value="Seguro de carro">Seguro de Carro</option>
+            <option value="Outros">Outros</option>
+          </select>
+
+          <textarea
+            id="descricao-fixa"
+            placeholder="Descrição da conta fixa (opcional)"
+            style="display: none"
+          ></textarea>
+
+          <label for="fixa-valor">Valor:</label>
+          <input type="number" id="fixa-valor" step="0.01" required />
+
+          <label for="fixa-data">Dia do vencimento:</label>
+          <select id="fixa-data">
+            <!-- Gera 1 a 31 -->
+            <script>
+              for (let i = 1; i <= 31; i++) {
+                document.write(`<option value="${i}">${i}</option>`);
+              }
+            </script>
+          </select>
+
+          <button type="submit">Adicionar</button>
+        </form>
+      </section>
+
+      <!-- Histórico de dados -->
+      <section>
+        <h2>Histórico de Gastos</h2>
+        <ul id="lista-gastos"></ul>
+      </section>
+
+      <section>
+        <h2>Contas Fixas</h2>
+        <ul id="lista-fixas"></ul>
+      </section>
+
+      <!-- Relatório -->
+      <section>
+        <h2>Relatório</h2>
+        <div id="relatorio"></div>
+        <canvas id="grafico"></canvas>
+        <button id="exportar">Exportar CSV</button>
+        <button id="resetar">Resetar Dados</button>
+      </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+      <p>Dev Silas Felipe | silasfelipe.dev@outlook.com</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+/* Reset básico */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f4f4f9;
+  color: #333;
+}
+
+/* Cabeçalho */
+header {
+  background: #c2f0f1ff;
+  color: white;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+header .logo {
+  height: 80px;
+}
+header .gif {
+  height: 100px;
+  margin-left: 30%;
+}
+
+/* Menu de navegação */
+nav {
+  background: #0056b3;
+  display: flex;
+  gap: 1rem;
+  padding: 0.5rem;
+  align-items: center;
+  justify-content: center;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  background: #0069d9;
+  border-radius: 5px;
+  width: 30%;
+  text-align: center;
+}
+nav a:hover {
+  background: #004085;
+}
+
+/* Conteúdo principal */
+main {
+  padding: 1rem;
+}
+section {
+  margin-bottom: 1rem;
+  background: #c2f0f1ff;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Formularios */
+form {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+input,
+select,
+textarea,
+button {
+  padding: 5px;
+  font-size: 12px;
+  border-radius: 8px;
+  align-items: center;
+  width: 8%;
+}
+button {
+  cursor: pointer;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  height: 35px;
+}
+button:hover {
+  background: #0056b3;
+}
+
+/* Ocultar seções inicialmente */
+.oculto {
+  display: none;
+}
+
+/* Rodapé */
+footer {
+  text-align: center;
+  background: #333;
+  color: white;
+  padding: 1rem;
+  margin-top: 2rem;
+}
